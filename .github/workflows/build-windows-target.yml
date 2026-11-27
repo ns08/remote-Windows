@@ -1,4 +1,4 @@
-name: Build Windows Remote Target
+name: Build Windows Background Target
 
 on:
   push:
@@ -17,11 +17,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pillow pyinstaller
-      - name: Build Windows EXE
+      - name: Build Windows background EXE
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name RemoteTargetWindows src/remote_target_windows.py
-      - name: Upload Windows EXE artifact
+          pyinstaller --noconfirm --onefile --windowed --name RemoteTargetWindowsDaemon src/daemon.py
+      - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: remote-target-windows-exe
-          path: dist/RemoteTargetWindows.exe
+          name: remote-target-windows-daemon
+          path: dist/RemoteTargetWindowsDaemon.exe
